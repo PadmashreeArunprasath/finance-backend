@@ -1,9 +1,9 @@
-package entity;
+package com.padma_shree.finance_backend.entity;
 
 import java.time.LocalDate;
 
+import com.padma_shree.finance_backend.entity.enums.RecordType;
 
-import entity.enums.RecordType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -20,11 +20,11 @@ public class FinancialRecord {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long recordid;
-	private int amount;
+	private double amount;
 	
 	@Enumerated(EnumType.STRING)
 	private RecordType type;
-	
+	private String category;
 	private LocalDate date;
 	private String note;
 	
@@ -40,11 +40,11 @@ public class FinancialRecord {
 		this.recordid = recordid;
 	}
 
-	public int getAmount() {
+	public double getAmount() {
 		return amount;
 	}
 
-	public void setAmount(int amount) {
+	public void setAmount(double amount) {
 		this.amount = amount;
 	}
 
@@ -78,5 +78,12 @@ public class FinancialRecord {
 
 	public void setUser(User user) {
 		this.user = user;
+	}
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
 	}
 }
