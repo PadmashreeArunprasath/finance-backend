@@ -28,19 +28,31 @@ public class UserService {
     // CREATE USER (Admin only)
     public User createUser(Long userId, UserRequestDto dto) {
 
+    	// If no users exist → allow first user creation
+    	if (userRepository.count() == 0) {
+    	    User user = new User();
+    	    user.setName(dto.getName());
+    	    user.setEmail(dto.getEmail());
+    	    user.setRole(dto.getRole());
+    	    user.setStatus(dto.getStatus());
+    	    return userRepository.save(user);
+    	}
+
+    	 // ✅ RBAC for next users
         User currentUser = getUserOrThrow(userId);
 
         if (currentUser.getRole() != Role.ADMIN) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access Denied");
         }
 
-        User user = new User();
-        user.setName(dto.getName());
-        user.setEmail(dto.getEmail());
-        user.setRole(dto.getRole());
-        user.setStatus(dto.getStatus());
+        // ✅ Create NEW user (IMPORTANT)
+        User newUser = new User();
+        newUser.setName(dto.getName());
+        newUser.setEmail(dto.getEmail());
+        newUser.setRole(dto.getRole());
+        newUser.setStatus(dto.getStatus());
 
-        return userRepository.save(user);
+        return userRepository.save(newUser);
     }
 
     //  UPDATE USER (Admin only)

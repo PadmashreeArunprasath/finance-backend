@@ -18,25 +18,25 @@ public class DashboardController {
     @Autowired
     private FinancialRecordService financialRecordService;
 
-    // 🔹 Summary
+    // Summary
     @GetMapping("/summary")
     public Map<String, Double> getSummary() {
         return financialRecordService.getSummary();
     }
 
-    // 🔹 Category-wise
+    // Category-wise
     @GetMapping("/category")
     public Map<String, Double> getCategorySummary() {
         return financialRecordService.getCategorySummary();
     }
 
-    // 🔹 Recent activity
+    // Recent activity
     @GetMapping("/recent")
     public List<FinancialRecord> getRecentRecords() {
         return financialRecordService.getRecentRecords();
     }
 
-    // 🔹 Monthly trends
+    // Monthly trends
     @GetMapping("/monthly")
     public Map<Integer, Double> getMonthlySummary() {
         return financialRecordService.getMonthlySummary();

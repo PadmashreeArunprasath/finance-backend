@@ -29,7 +29,7 @@ public class UserController {
 
     // CREATE USER (Admin only)
     @PostMapping
-    public User createUser(@RequestParam Long userId,
+    public User createUser(@RequestParam(required = false) Long userId ,
     		 @Valid @RequestBody UserRequestDto user) {
         return userService.createUser(userId, user);
     }

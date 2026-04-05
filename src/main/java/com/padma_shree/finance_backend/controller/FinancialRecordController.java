@@ -17,6 +17,10 @@ import com.padma_shree.finance_backend.dto.FinancialRecordRequestDto;
 import com.padma_shree.finance_backend.entity.FinancialRecord;
 import com.padma_shree.finance_backend.service.FinancialRecordService;
 
+import jakarta.validation.Valid;
+
+import org.springframework.data.domain.Page;
+
 @RestController
 @RequestMapping("/api/records")
 public class FinancialRecordController {
@@ -27,7 +31,7 @@ public class FinancialRecordController {
     // CREATE (Admin only)
     @PostMapping
     public FinancialRecord createRecord(@RequestParam Long userId,
-                                        @RequestBody FinancialRecordRequestDto record) {
+                                       @Valid  @RequestBody FinancialRecordRequestDto record) {
         return financialRecordService.createRecord(userId, record);
     }
 
@@ -48,7 +52,7 @@ public class FinancialRecordController {
     @PutMapping("/{id}")
     public FinancialRecord updateRecord(@RequestParam Long userId,
                                         @PathVariable Long id,
-                                        @RequestBody FinancialRecordRequestDto dto) {
+                                        @Valid @RequestBody FinancialRecordRequestDto dto) {
         return financialRecordService.updateRecord(userId, id, dto);
     }
 
@@ -58,5 +62,15 @@ public class FinancialRecordController {
                                @PathVariable Long id) {
         financialRecordService.deleteRecord(userId, id);
         return "Record deleted successfully";
+    }
+    
+
+    @GetMapping("/paginated")
+    public Page<FinancialRecord> getPaginatedRecords(
+            @RequestParam Long userId,
+            @RequestParam int page,
+            @RequestParam int size) {
+
+        return financialRecordService.getRecords(userId, page, size);
     }
 }

@@ -16,6 +16,10 @@ import com.padma_shree.finance_backend.entity.enums.Role;
 import com.padma_shree.finance_backend.repository.FinancialRecordRepository;
 import com.padma_shree.finance_backend.repository.UserRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 @Service
 public class FinancialRecordService {
 
@@ -25,14 +29,14 @@ public class FinancialRecordService {
     @Autowired
     private UserRepository userRepository;
 
-    // 🔹 Helper method (cleaner code)
+    // Helper method (cleaner code)
     private User getUserOrThrow(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() ->
                         new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 
-    // 🔹 CREATE RECORD (Admin only)
+    // CREATE RECORD (Admin only)
     public FinancialRecord createRecord(Long userId, FinancialRecordRequestDto dto) {
 
         User user = getUserOrThrow(userId);
@@ -52,7 +56,7 @@ public class FinancialRecordService {
         return financialRecordRepository.save(record);
     }
 
-    // 🔹 GET ALL RECORDS (Analyst + Admin)
+    //  GET ALL RECORDS (Analyst + Admin)
     public List<FinancialRecord> getAllRecords(Long userId) {
 
         User user = getUserOrThrow(userId);
@@ -64,7 +68,7 @@ public class FinancialRecordService {
         return financialRecordRepository.findAll();
     }
 
-    // 🔹 GET RECORD BY ID (Analyst + Admin)
+    // GET RECORD BY ID (Analyst + Admin)
     public FinancialRecord getRecordById(Long userId, Long id) {
 
         User user = getUserOrThrow(userId);
@@ -101,7 +105,7 @@ public class FinancialRecordService {
         return financialRecordRepository.save(record);
     }
 
-    // 🔹 DELETE RECORD (Admin only)
+    // DELETE RECORD (Admin only)
     public void deleteRecord(Long userId, Long id) {
 
         User user = getUserOrThrow(userId);
@@ -117,7 +121,7 @@ public class FinancialRecordService {
         financialRecordRepository.deleteById(id);
     }
 
-    // 🔹 SUMMARY
+    // SUMMARY
     public Map<String, Double> getSummary() {
 
         Double income = financialRecordRepository.getTotalIncome();
@@ -165,5 +169,18 @@ public class FinancialRecordService {
         }
 
         return map;
+    }
+    
+
+    public Page<FinancialRecord> getRecords(Long userId, int page, int size) {
+
+        User user = getUserOrThrow(userId);
+
+        if (user.getRole() == Role.VIEWER) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access Denied");
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        return financialRecordRepository.findAll(pageable);
     }
 }
